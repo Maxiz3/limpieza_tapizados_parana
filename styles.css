@@ -91,6 +91,11 @@ a.card{text-decoration:none;color:inherit;display:block;transition:transform .15
 a.card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,94,168,.18)}
 .mas{display:inline-block;margin-top:12px;color:var(--verde-osc);font-weight:800;font-size:.92rem}
 
+/* reseñas */
+.resena{margin:0;position:relative;padding-top:44px}
+.resena::before{content:"“";position:absolute;top:6px;left:20px;font:900 3.2rem/1 var(--f-titulos);color:var(--verde-marca)}
+.resena p{color:var(--texto);font-size:1rem}
+
 /* pasos */
 .pasos{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;gap:14px}
 .pasos li{counter-increment:p;background:#fff;border:1px solid var(--borde);border-radius:var(--r);padding:16px 18px 16px 70px;position:relative}
