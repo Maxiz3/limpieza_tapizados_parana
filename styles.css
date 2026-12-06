@@ -1,23 +1,41 @@
+/* Paleta de marca: Azul Marino #0B1F3A, Azul Corporativo #005EA8, Verde Higiene #2BB673, Gris Claro #F2F4F7.
+   El Verde Higiene no alcanza contraste con texto blanco (2,6:1), así que se usa para acentos sobre fondos oscuros;
+   botones y textos verdes usan un tono más profundo de la misma familia (5,3:1). */
 :root{
-  --navy:#0a1f5c;
-  --azul:#0d4fc0;
-  --azul-claro:#e8f0fc;
-  --verde:#2e8f33;
-  --verde-osc:#236f27;
-  --suave:#f3f7fd;
+  --navy:#0B1F3A;
+  --azul:#005EA8;
+  --azul-claro:#e6f0f9;
+  --verde-marca:#2BB673;
+  --verde:#1F7A4D;
+  --verde-osc:#1A6B43;
+  --suave:#F2F4F7;
   --texto:#1b2a3d;
   --gris:#556577;
-  --borde:#d9e3f0;
+  --borde:#d9e1ea;
   --r:16px;
-  --sombra:0 8px 24px rgba(10,31,92,.10);
+  --sombra:0 8px 24px rgba(11,31,58,.10);
+  --f-titulos:"Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --f-texto:"Open Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--texto);background:#fff;line-height:1.65;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--f-texto);color:var(--texto);background:#fff;line-height:1.65;-webkit-text-size-adjust:100%}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--azul)}
+h1,h2,h3,summary,.btn,.brand-txt,.eyebrow,.menu a,.flota{font-family:var(--f-titulos)}
 h1,h2,h3{line-height:1.2;color:var(--navy)}
 .wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+
+/* ---------- Accesibilidad ---------- */
+.saltar{position:absolute;left:12px;top:-60px;z-index:100;background:var(--navy);color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}
+.saltar:focus{top:12px}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px;border-radius:4px}
+.menu a:focus-visible,.pie a:focus-visible,.cierre a:focus-visible,.saltar:focus-visible{outline-color:#fff}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .btn:hover,a.card:hover{transform:none}
+}
 
 /* ---------- Cabecera ---------- */
 .top{background:#fff;border-bottom:1px solid var(--borde)}
@@ -37,7 +55,7 @@ h1,h2,h3{line-height:1.2;color:var(--navy)}
 .menu .wrap{display:flex;gap:2px 6px;overflow-x:auto;scrollbar-width:none;padding:0}
 .menu .wrap::-webkit-scrollbar{display:none}
 .menu a{color:#fff;text-decoration:none;font-size:.9rem;font-weight:600;padding:12px 11px;white-space:nowrap;border-bottom:3px solid transparent}
-.menu a:hover,.menu a[aria-current="page"]{border-bottom-color:#5fd068;background:rgba(255,255,255,.07)}
+.menu a:hover,.menu a[aria-current="page"]{border-bottom-color:var(--verde-marca);background:rgba(255,255,255,.07)}
 
 /* ---------- Migas ---------- */
 .migas{font-size:.85rem;color:var(--gris);padding:12px 0 0}
@@ -70,7 +88,7 @@ section.alt .card{box-shadow:var(--sombra);border-color:transparent}
 .card p{margin:0;color:var(--gris);font-size:.97rem}
 .ico{width:48px;height:48px;border-radius:50%;background:var(--navy);display:grid;place-items:center;font-size:1.4rem;margin-bottom:12px}
 a.card{text-decoration:none;color:inherit;display:block;transition:transform .15s,box-shadow .15s}
-a.card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(13,79,192,.18)}
+a.card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,94,168,.18)}
 .mas{display:inline-block;margin-top:12px;color:var(--verde-osc);font-weight:800;font-size:.92rem}
 
 /* pasos */
@@ -111,12 +129,12 @@ details p{margin:10px 0 0;color:var(--gris)}
 .cierre h2{color:#fff}
 .cierre p{max-width:58ch;margin:0 auto 24px;opacity:.95}
 .cierre .btn{background:#fff;color:var(--verde-osc);border-color:#fff}
-.cierre .btn:hover{background:#e9f7ea}
+.cierre .btn:hover{background:#e8f6ee}
 .redes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
 .redes a{color:#fff;font-weight:700}
 
 /* pie */
-.pie{background:#071544;color:#cfd9ee;padding:40px 0 90px;font-size:.93rem}
+.pie{background:#06142a;color:#cfd9ee;padding:40px 0 90px;font-size:.93rem}
 .pie a{color:#fff}
 .pie .cols{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
 .pie h3{color:#fff;font-size:1rem;margin:0 0 10px}
