@@ -27,7 +27,42 @@
 <link rel="stylesheet" href="/styles.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HVQ7MJEMG9"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-HVQ7MJEMG9");</script>
-<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1436262404977209');fbq('track','PageView');</script>
+<script>
+(function () {
+  var PIXEL_ID = '1436262404977209';
+  var loaded = false;
+
+  function loadPixel() {
+    if (loaded) return;
+    loaded = true;
+
+    !function(f,b,e,v,n,t,s){
+      if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)
+    }(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+
+    fbq('init', PIXEL_ID);
+    fbq('track', 'PageView');
+  }
+
+  // Se carga con la primera interacción real del usuario
+  var events = ['scroll', 'mousemove', 'touchstart', 'keydown', 'click'];
+  function trigger() {
+    events.forEach(function (ev) { window.removeEventListener(ev, trigger); });
+    loadPixel();
+  }
+  events.forEach(function (ev) {
+    window.addEventListener(ev, trigger, { once: true, passive: true });
+  });
+
+  // Red de seguridad: si nadie interactúa, carga a los 8 segundos
+  setTimeout(loadPixel, 8000);
+})();
+</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Limpieza de sillas tapizadas en Paraná", "serviceType": "Limpieza de sillas tapizadas", "url": "https://www.limpiezatapizadosparana.com.ar/limpieza-de-sillas-parana", "description": "Limpieza de sillas tapizadas de comedor y oficina en Paraná. Lavado puntual o por lotes con secado rápido. Servicio a domicilio. Pedí tu presupuesto.", "provider": {"@type": "LocalBusiness", "@id": "https://www.limpiezatapizadosparana.com.ar/#negocio", "name": "Limpieza de Tapizados Paraná", "url": "https://www.limpiezatapizadosparana.com.ar/", "telephone": "+5493434609608"}, "areaServed": [{"@type": "City", "name": "Paraná"}, {"@type": "City", "name": "Oro Verde"}, {"@type": "City", "name": "San Benito"}, {"@type": "City", "name": "Colonia Avellaneda"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántas sillas puedo limpiar?", "acceptedAnswer": {"@type": "Answer", "text": "Desde una sola hasta un lote completo. Por lote la limpieza es más ágil y económica."}}, {"@type": "Question", "name": "¿Limpian sillas de oficina?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, tanto sillas de comedor como de oficina. También trabajamos con consultorios y salas de espera."}}, {"@type": "Question", "name": "¿Qué incluye el Combo Comedor?", "acceptedAnswer": {"@type": "Answer", "text": "Limpieza de sillón más sillas en la misma visita. Consultanos por un combo personalizado."}}, {"@type": "Question", "name": "¿Cuánto tardan en secar?", "acceptedAnswer": {"@type": "Answer", "text": "El secado es rápido, aunque depende de la tela y del clima. Te damos una estimación en el presupuesto."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.limpiezatapizadosparana.com.ar/"}, {"@type": "ListItem", "position": 2, "name": "Limpieza de sillas tapizadas en Paraná", "item": "https://www.limpiezatapizadosparana.com.ar/limpieza-de-sillas-parana"}]}</script>
