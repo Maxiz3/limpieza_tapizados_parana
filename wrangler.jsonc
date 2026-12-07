@@ -3,5 +3,11 @@
   "name": "limpieza-tapizados-parana2",
   "compatibility_date": "2026-12-01",
   "observability": { "enabled": true },
-  "assets": { "directory": "." }
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "www.limpiezatapizadosparana.com.ar", "custom_domain": true }
+  ]
 }
