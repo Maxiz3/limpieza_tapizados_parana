@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "limpieza-tapizados-parana2",
+  "name": "limpieza-tapizados-parana",
   "compatibility_date": "2026-12-01",
   "observability": { "enabled": true },
   "assets": {
