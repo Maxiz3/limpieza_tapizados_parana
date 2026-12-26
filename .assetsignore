@@ -1,6 +1,13 @@
-README.md
-wrangler.jsonc
-.gitignore
-.assetsignore
-.git
+# Residuos de build y archivos del repo que NO deben publicarse como assets
+.wrangler
+.dev.vars
+.dev.vars.*
 node_modules
+.git
+.github
+package.json
+package-lock.json
+wrangler.jsonc
+wrangler.toml
+.assetsignore
+README.md
